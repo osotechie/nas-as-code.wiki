@@ -13,7 +13,7 @@ Configures Network UPS Tools (NUT) in client mode to monitor the UPS via a NUT s
 
 ```mermaid
 flowchart LR
-    UPS[UPS] --> Server[NUT Server<br/>10.1.1.3<br/>primary/master]
+    UPS[UPS] --> Server[NUT Server<br/>primary/master]
     Server --> Client[NUT Client<br/>NAS<br/>secondary/slave]
 ```
 

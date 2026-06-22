@@ -2,7 +2,7 @@
 
 Tracking planned work, known tech debt, and ideas for the NAS-as-Code project.
 
-> 💡 Items here can span both repos. Tag them with the relevant repo so it's clear where the work lives.
+> 💡 Items here can span both repos. Tagged with the relevant repo so it's clear where the work lives.
 
 ---
 

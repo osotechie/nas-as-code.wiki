@@ -19,7 +19,7 @@ flowchart LR
     WF <-->|WireGuard<br/>encrypted tunnel| WGP
 
     subgraph Home Network
-        WGP[WG Peer<br/>router/endpoint] -->|LAN| NAS[NAS<br/>10.1.1.118]
+        WGP[WG Peer<br/>router/endpoint] -->|LAN| NAS[NAS]
     end
 ```
 

@@ -24,10 +24,10 @@ The data disks are combined into a single pool at `/mnt/storage` using MergerFS:
 
 ```mermaid
 flowchart LR
-    D1[/mnt/disk1] --> Pool[/mnt/storage<br/>MergerFS pool]
-    D2[/mnt/disk2] --> Pool
-    D3[/mnt/disk3] --> Pool
-    D4[/mnt/disk4] --> Pool
+    D1["/mnt/disk1"] --> Pool["/mnt/storage (MergerFS pool)"]
+    D2["/mnt/disk2"] --> Pool
+    D3["/mnt/disk3"] --> Pool
+    D4["/mnt/disk4"] --> Pool
 ```
 
 **Policy:** `category.create=mfs` (most free space) — new files are written to whichever disk has the most free space. This balances usage across disks naturally over time.
