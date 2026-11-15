@@ -1,13 +1,11 @@
 # Role: Coral TPU
 
-Installs the Google Coral Edge TPU drivers and runtime, enabling hardware-accelerated AI inference (used primarily by Frigate NVR for object detection).
+Installs the host-side Gasket driver for PCIe/M.2 Coral Edge TPU devices used by Frigate in Docker. The Frigate image supplies the userspace Edge TPU runtime; the NAS does not need a separate runtime installation for container passthrough.
 
 ## What It Does
 
 1. Gathers installed package facts using `ansible.builtin.package_facts`.
 2. If `gasket-dkms` is absent, copies the bundled `gasket-dkms_1.0-18_all.deb` to `/tmp/` on the host with mode `0644`, then installs it using APT.
-3. Configures the Google Coral APT repository using `ansible.builtin.deb822_repository`, with its signing key specified through `signed_by`.
-4. Refreshes the APT cache and ensures `libedgetpu1-std` (standard clock Edge TPU runtime) is installed.
 
 
 ## Why?
@@ -24,8 +22,4 @@ The installation condition checks only whether the `gasket-dkms` package is pres
 > ⚠️ The Coral TPU is effectively end-of-life. Replacing it with a modern Frigate-supported accelerator is on the [Roadmap](Roadmap).
 
 
-## Standard vs Maximum Clock
-
-The role installs `libedgetpu1-std` (standard clock speed). There's also a `libedgetpu1-max` package that runs the TPU at maximum clock but generates more heat. Standard is sufficient for my workload and keeps thermals manageable.
-
-> 🔗 [Coral getting started](https://coral.ai/docs/accelerator/get-started/) | [Frigate documentation](https://docs.frigate.video/) | [Gasket driver](https://github.com/google/gasket-driver)
+> 🔗 [Coral PCIe/M.2 getting started](https://coral.ai/docs/m2/get-started/) | [Frigate Edge TPU troubleshooting](https://docs.frigate.video/troubleshooting/edgetpu/) | [Frigate detectors](https://docs.frigate.video/configuration/object_detectors/#edge-tpu-detector) | [Frigate container runtime installation](https://github.com/blakeblackshear/frigate/blob/master/docker/main/install_deps.sh)
