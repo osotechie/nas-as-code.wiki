@@ -23,7 +23,8 @@ ansible/
         ├── owendemooy.samba/
         ├── owendemooy.nut-client/
         ├── owendemooy.nas-backup/
-        └── owendemooy.coraltpu/
+        ├── owendemooy.coraltpu/
+        └── owendemooy.vto-codec-guardian/
 ```
 
 ## Configuration (`ansible.cfg`)
@@ -97,6 +98,7 @@ See individual role pages for details:
 - [Role: NUT Client](Role-NUT-Client)
 - [Role: Backup](Role-Backup)
 - [Role: Coral TPU](Role-Coral-TPU)
+- [Role: VTO Codec Guardian](Role-VTO-Codec-Guardian)
 
 ## How Roles Are Applied
 

@@ -36,15 +36,33 @@ flowchart LR
 
 ```yaml
 - name: Connect to Wireguard
+  env:
+    WG_CONFIG_FILE: ${{ secrets.WG_CONFIG_FILE }}
   run: |
-    sudo apt-get install -y wireguard resolvconf
-    echo "${{ secrets.WG_CONFIG_FILE }}" > wg0.conf
-    sudo wg-quick up ./wg0.conf
+    sudo apt-get update -qq
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends resolvconf wireguard
+    sudo install -d -m 700 /etc/wireguard
+    sudo install -m 600 /dev/null /etc/wireguard/wg0.conf
+    printf '%s\n' "$WG_CONFIG_FILE" |
+      sudo tee /etc/wireguard/wg0.conf >/dev/null
+    sudo wg-quick up wg0
 
 - name: Add Routes
   run: |
     sudo ip route add ${{ vars.HOST_IP }} dev wg0
+
+- name: Disconnect from Wireguard
+  if: always()
+  run: |
+    status=0
+    if sudo ip link show wg0 >/dev/null 2>&1; then
+      sudo wg-quick down wg0 || status=$?
+    fi
+    sudo rm -f /etc/wireguard/wg0.conf
+    exit "$status"
 ```
+
+The standard `/etc/wireguard/` location avoids AppArmor denials when `wg-quick` cannot read configuration files in the Actions workspace. The directory uses mode `700` and the configuration uses mode `600`. Cleanup tolerates a tunnel that was never established, removes the secret even if teardown fails, and still reports teardown errors. The runner remains on `ubuntu-latest`; no NAS changes are required.
 
 The full WireGuard configuration (interface private key, peer public key, endpoint, allowed IPs) is stored as a single GitHub Secret (`WG_CONFIG_FILE`). This keeps the config atomic — you either have access or you don't.
 

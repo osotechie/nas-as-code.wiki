@@ -4,10 +4,11 @@ Installs the Google Coral Edge TPU drivers and runtime, enabling hardware-accele
 
 ## What It Does
 
-1. Checks if the Gasket driver is already installed
-2. Copies and installs the Gasket driver package (v1.0-18) if missing
-3. Adds the Google Coral APT repository
-4. Installs `libedgetpu1-std` (standard clock Edge TPU runtime)
+1. Gathers installed package facts using `ansible.builtin.package_facts`.
+2. If `gasket-dkms` is absent, copies the bundled `gasket-dkms_1.0-18_all.deb` to `/tmp/` on the host with mode `0644`, then installs it using APT.
+3. Configures the Google Coral APT repository using `ansible.builtin.deb822_repository`, with its signing key specified through `signed_by`.
+4. Refreshes the APT cache and ensures `libedgetpu1-std` (standard clock Edge TPU runtime) is installed.
+
 
 ## Why?
 
@@ -15,10 +16,13 @@ The Coral TPU is a USB/PCIe accelerator that handles AI object detection at the 
 
 ## Driver Note
 
-The Gasket driver (for PCIe-based Coral devices) is bundled as a `.deb` file in the role's `files/` directory rather than pulled from a repository. This is because:
-- The driver is no longer maintained and this copy currently handles newer kernel versions
+The Gasket driver (for PCIe-based Coral devices) is bundled as a `.deb` file in the role's `files/` directory rather than pulled from a repository.
 
+The installation condition checks only whether the `gasket-dkms` package is present. It does **not** compare versions, upgrade an existing installation to `1.0-18`, or verify that the kernel module built or loaded successfully. Compatibility with a particular kernel must be checked separately.
+
+- The driver is no longer maintained and this copy currently handles newer kernel versions
 > ⚠️ The Coral TPU is effectively end-of-life. Replacing it with a modern Frigate-supported accelerator is on the [Roadmap](Roadmap).
+
 
 ## Standard vs Maximum Clock
 

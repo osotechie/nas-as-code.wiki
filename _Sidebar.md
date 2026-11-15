@@ -17,6 +17,7 @@
 - [Role: NUT Client](Role-NUT-Client)
 - [Role: Backup](Role-Backup)
 - [Role: Coral TPU](Role-Coral-TPU)
+- [Role: VTO Codec Guardian](Role-VTO-Codec-Guardian)
 
 **Pipelines**
 - [Provisioning Pipeline](Provisioning-Pipeline)
